@@ -1,0 +1,431 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap');
+
+/* Global Reset & Variables */
+:root {
+    /* Theme: Dark Charcoal & Orange */
+    --primary-color: #111827;
+    /* Dark Charcoal (Gray-900) */
+    --primary-hover: #000000;
+    /* Pure Black */
+
+    --accent-color: #ea580c;
+    /* Burnt Orange */
+    --accent-hover: #c2410c;
+    /* Darker Orange */
+
+    --bg-color: #f9fafb;
+    /* Off-white (Gray-50) */
+    --surface-color: #ffffff;
+    /* White */
+
+    --text-main: #1f2937;
+    /* Gray-800 */
+    --text-muted: #6b7280;
+    /* Gray-500 */
+    --border-color: #e5e7eb;
+    /* Gray-200 */
+
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.06);
+    /* Soft, premium shadow */
+    --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.1);
+
+    --radius: 0.5rem;
+    --radius-xl: 1rem;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s;
+}
+
+ul {
+    list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+.brand-font {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Layout Utilities */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.grid-cols-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.w-full {
+    width: 100%;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 1.5rem;
+    border-radius: 0.5rem;
+    /* Cleaner, less rounded than pill */
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+}
+
+/* Primary = Charcoal (for main actions that need to be subtle) or Orange (for CTA) */
+/* We'll make the main "Rent" CTA Orange as requested */
+.btn-primary {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+    /* Orange glow */
+}
+
+/* Secondary/Dark button */
+.btn-dark {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-dark:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-google {
+    background: white;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-google:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.btn-outline {
+    background: white;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.btn-outline:hover {
+    border-color: var(--text-main);
+    background: #fdfdfd;
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.btn-ghost:hover {
+    color: var(--text-main);
+    background: rgba(0, 0, 0, 0.03);
+}
+
+/* Navbar */
+.navbar {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.nav-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-link {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.nav-link:hover,
+.nav-link-active {
+    color: var(--accent-color);
+}
+
+/* Hero Section */
+.hero-section {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    padding: 4rem 0;
+}
+
+.hero-badge {
+    background-color: #fff7ed;
+    /* Light Orange */
+    color: var(--accent-color);
+    padding: 0.5rem 1rem;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.hero-text {
+    font-size: 1.125rem;
+    color: var(--text-muted);
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+}
+
+.hero-image-wrapper {
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+.hero-img {
+    width: 100%;
+    display: block;
+}
+
+/* Cards */
+.card {
+    background: white;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    padding: 1.5rem;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(234, 88, 12, 0.1);
+}
+
+/* Form Elements */
+.form-input {
+    width: 100%;
+    height: 48px;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color);
+    padding: 0 1rem;
+    font-size: 1rem;
+    background: white;
+    transition: border-color 0.2s;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.1);
+}
+
+/* Utilities */
+.text-accent {
+    color: var(--accent-color);
+}
+
+.text-primary {
+    color: var(--primary-color);
+}
+
+.link-primary {
+    color: var(--accent-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link-primary:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+
+.form-select {
+    width: 100%;
+    height: 48px;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color);
+    padding: 0 1rem;
+    font-size: 1rem;
+    background: white;
+    transition: border-color 0.2s;
+    appearance: none;
+}
+
+.form-select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.1);
+}
+
+/* Dashboard Specifics */
+.dashboard-banner {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #1e1b4b 100%);
+    color: white;
+    padding: 3rem 2.5rem;
+    border-radius: var(--radius-xl);
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+.banner-pattern {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-image: radial-gradient(circle at 80% 20%, rgba(234, 88, 12, 0.15) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.category-card {
+    position: relative;
+    height: 240px;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
+    background: white;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(234, 88, 12, 0.3);
+}
+
+.category-content {
+    z-index: 2;
+    position: relative;
+    max-width: 60%;
+}
+
+.category-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.category-price {
+    color: var(--accent-color);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+.category-img {
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    width: 180px;
+    height: auto;
+    transition: transform 0.4s ease;
+    z-index: 1;
+}
+
+.category-card:hover .category-img {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(234, 88, 12, 0.1);
+    color: var(--accent-color);
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+}
+
+.category-card:hover .action-btn {
+    background: var(--accent-color);
+    color: white;
+}
