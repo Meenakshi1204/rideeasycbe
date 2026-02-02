@@ -12,6 +12,7 @@ export const CarRental = () => {
     const [selectedCar, setSelectedCar] = useState(null);
     const [fare, setFare] = useState(null);
     const [loading, setLoading] = useState(false);
+    const [bookingStatus, setBookingStatus] = useState('idle'); // idle, booking, success
 
     // Coimbatore Locations
     const locations = [
@@ -24,8 +25,19 @@ export const CarRental = () => {
         "Saravanampatti",
         "Singanallur",
         "Town Hall",
-        "Podanur"
+        "Podanur",
+        "Tidel Park",
+        "Brookefields Mall",
+        "Prozone Mall",
+        "Vadavalli"
     ];
+
+    const mockDriver = {
+        name: "Senthil Kumar",
+        phone: "+91 97860 54321",
+        rating: "4.9 ⭐",
+        vehicleNo: "TN 38 CU 2024"
+    };
 
     // High quality realistic car images
     const cars = [
@@ -33,30 +45,58 @@ export const CarRental = () => {
             id: 'c1',
             name: 'Maruti Suzuki Swift',
             rate: 180,
-            image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=600&q=80',
+            image: '/images/Maruti-Suzuki-Fronx.webp',
             features: 'Hatchback • 4 Seater'
         },
         {
             id: 'c2',
-            name: 'Hyundai City',
+            name: 'Honda City',
             rate: 220,
-            image: 'https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=600&q=80',
+            image: '/images/HONDA_CITY_1677814208278_1677814216881_1677814216881.jpeg',
             features: 'Sedan • 4 Seater'
         },
         {
             id: 'c3',
             name: 'Toyota Innova Crysta',
             rate: 350,
-            image: 'https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=600&q=80',
+            image: '/images/innova.jpeg',
             features: 'SUV • 7 Seater'
         },
         {
             id: 'c4',
             name: 'Mahindra Thar',
             rate: 500,
-            image: 'https://images.unsplash.com/photo-1626071591873-41bbd932313e?auto=format&fit=crop&w=600&q=80',
+            image: '/images/thar.jpg',
             features: 'Off-road • 4 Seater'
         },
+        {
+            id: 'c5',
+            name: 'Tata Nexon',
+            rate: 250,
+            image: '/images/tata nexon.jpg',
+            features: 'SUV • 5 Seater'
+        },
+        {
+            id: 'c6',
+            name: 'Kia Seltos',
+            rate: 280,
+            image: '/images/kia seltos.jpeg',
+            features: 'SUV • 5 Seater'
+        },
+        {
+            id: 'c7',
+            name: 'Hyundai Creta',
+            rate: 270,
+            image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Creta_India.jpg',
+            features: 'SUV • 5 Seater'
+        },
+        {
+            id: 'c8',
+            name: 'BMW 3 Series',
+            rate: 1200,
+            image: '/images/bmw.avif',
+            features: 'Luxury • 4 Seater'
+        }
     ];
 
     const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -69,30 +109,98 @@ export const CarRental = () => {
 
     const handleBooking = async () => {
         setLoading(true);
+        setBookingStatus('booking');
+
+        // Simulated 2-second completion delay
+        await new Promise(resolve => setTimeout(resolve, 2000));
+
         try {
             await mockApi.bookRide({
                 ...formData,
-                userId: user.id,
+                userId: user.uid,
                 userName: user.name,
                 fare: fare.amount,
                 distance: fare.distance,
                 vehicleType: selectedCar.name,
-                vehicleRate: selectedCar.rate
+                vehicleRate: selectedCar.rate,
+                driver: mockDriver
             });
-            navigate('/rider');
-        } catch (error) { alert('Booking failed'); }
-        finally { setLoading(false); }
+            setBookingStatus('success');
+        } catch (error) {
+            alert('Booking failed');
+            setBookingStatus('idle');
+        } finally {
+            setLoading(false);
+        }
     };
+
+    if (bookingStatus === 'success') {
+        return (
+            <div className="container" style={{ padding: '4rem 1.5rem', textAlign: 'center' }}>
+                <div className="card" style={{ maxWidth: '600px', margin: '0 auto', padding: '3rem' }}>
+                    <div style={{ color: '#16a34a', marginBottom: '1.5rem' }}>
+                        <div style={{ background: '#f0fdf4', width: '80px', height: '80px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto' }}>
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                    </div>
+
+                    <h1 style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--primary-color)', marginBottom: '1rem' }}>Booking Confirmed!</h1>
+                    <p className="text-muted" style={{ fontSize: '1.1rem', marginBottom: '2.5rem' }}>Thanks for booking with <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>RideEasyECbe</span>. Your ride is on its way!</p>
+
+                    <div style={{ textAlign: 'left', background: '#f9fafb', padding: '2rem', borderRadius: '1rem', marginBottom: '2rem' }}>
+                        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '1.5rem', borderBottom: '1px solid #e5e7eb', paddingBottom: '0.5rem' }}>Driver Details</h3>
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+                            <div>
+                                <p className="text-muted" style={{ fontSize: '0.85rem', marginBottom: '0.25rem' }}>Driver Name</p>
+                                <p style={{ fontWeight: 600 }}>{mockDriver.name}</p>
+                            </div>
+                            <div>
+                                <p className="text-muted" style={{ fontSize: '0.85rem', marginBottom: '0.25rem' }}>Rating</p>
+                                <p style={{ fontWeight: 600 }}>{mockDriver.rating}</p>
+                            </div>
+                            <div>
+                                <p className="text-muted" style={{ fontSize: '0.85rem', marginBottom: '0.25rem' }}>Vehicle Number</p>
+                                <p style={{ fontWeight: 600 }}>{mockDriver.vehicleNo}</p>
+                            </div>
+                            <div>
+                                <p className="text-muted" style={{ fontSize: '0.85rem', marginBottom: '0.25rem' }}>Phone</p>
+                                <p style={{ fontWeight: 600 }}>{mockDriver.phone}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style={{ textAlign: 'left', background: '#fff7ed', padding: '1.5rem', borderRadius: '1rem', border: '1px solid #ffedd5', marginBottom: '2.5rem' }}>
+                        <div className="flex-between">
+                            <span style={{ fontWeight: 600, color: '#9a3412' }}>Payment Method</span>
+                            <span style={{ fontWeight: 700, color: 'var(--accent-color)' }}>Pay on Trip (Cash/UPI)</span>
+                        </div>
+                    </div>
+
+                    <Button onClick={() => navigate('/rider')} className="btn-primary w-full" style={{ padding: '1.25rem' }}>
+                        Go to Dashboard
+                    </Button>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="container" style={{ padding: '2rem 1.5rem' }}>
+            {bookingStatus === 'booking' && (
+                <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(255,255,255,0.9)', zIndex: 1000, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ width: '50px', height: '50px', border: '4px solid #f3f3f3', borderTop: '4px solid var(--accent-color)', borderRadius: '50%', marginBottom: '1.5rem', animation: 'spin 1s linear infinite' }}></div>
+                    <style>{`@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`}</style>
+                    <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--primary-color)' }}>Processing Your Booking...</h2>
+                    <p className="text-muted">Just a moment while we assign your ride.</p>
+                </div>
+            )}
             <button onClick={() => navigate('/rider')} className="btn btn-ghost" style={{ marginBottom: '1.5rem', paddingLeft: 0 }}>
                 <ArrowLeft size={20} style={{ marginRight: '0.5rem' }} /> Back to Dashboard
             </button>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'minmax(300px, 1fr) 2fr', gap: '3rem', alignItems: 'start' }}>
 
-                {/* Left: Journey Details */}
+                {/* Left: Journey Details Form */}
                 <div>
                     <h1 style={{ fontSize: '2rem', marginBottom: '0.5rem', fontFamily: 'Poppins', fontWeight: 700, color: 'var(--primary-color)' }}>Rent a Car</h1>
                     <p className="text-muted" style={{ marginBottom: '2rem' }}>Comfortable and self-driven cars for your trips.</p>
@@ -131,6 +239,7 @@ export const CarRental = () => {
                                 </select>
                             </div>
 
+
                         </div>
                     </div>
 
@@ -163,7 +272,7 @@ export const CarRental = () => {
                     )}
                 </div>
 
-                {/* Right: Car Catalog */}
+                {/* Right: Car Catalog Grid */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '2rem' }}>
                     {cars.map(car => (
                         <div

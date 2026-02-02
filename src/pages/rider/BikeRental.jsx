@@ -12,6 +12,7 @@ export const BikeRental = () => {
     const [selectedBike, setSelectedBike] = useState(null);
     const [fare, setFare] = useState(null);
     const [loading, setLoading] = useState(false);
+    const [bookingStatus, setBookingStatus] = useState('idle'); // idle, booking, success
 
     // Coimbatore Locations
     const locations = [
@@ -24,8 +25,19 @@ export const BikeRental = () => {
         "Saravanampatti",
         "Singanallur",
         "Town Hall",
-        "Podanur"
+        "Podanur",
+        "Tidel Park",
+        "Brookefields Mall",
+        "Prozone Mall",
+        "Vadavalli"
     ];
+
+    const mockDriver = {
+        name: "Arun Kumar",
+        phone: "+91 98450 12345",
+        rating: "4.8 ⭐",
+        vehicleNo: "TN 37 BW 4567"
+    };
 
     // High quality realistic images
     const bikes = [
@@ -33,30 +45,58 @@ export const BikeRental = () => {
             id: 'b1',
             name: 'Honda Activa 6G',
             rate: 40,
-            image: 'https://images.unsplash.com/photo-1623079400394-18402eePdb1b?q=80&w=600&auto=format&fit=crop',
+            image: '/images/honda activa.jpeg',
             type: 'Scooter'
         },
         {
             id: 'b2',
             name: 'Bajaj Pulsar 150',
             rate: 60,
-            image: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?q=80&w=600&auto=format&fit=crop',
+            image: '/images/bajaj.jpeg',
             type: 'Motorcycle'
         },
         {
             id: 'b3',
             name: 'Royal Enfield Classic',
             rate: 85,
-            image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=600&auto=format&fit=crop',
+            image: '/images/royal enfield.jpg',
             type: 'Cruiser'
         },
         {
             id: 'b4',
             name: 'Ather 450X',
             rate: 50,
-            image: 'https://images.unsplash.com/photo-1626543454782-b7dca6805175?q=80&w=600&auto=format&fit=crop',
+            image: '/images/ather450x.jpeg',
             type: 'Electric'
         },
+        {
+            id: 'b5',
+            name: 'Yamaha R15 V4',
+            rate: 100,
+            image: '/images/r15v42.jpg',
+            type: 'Sports'
+        },
+        {
+            id: 'b6',
+            name: 'TVS Jupiter 125',
+            rate: 45,
+            image: '/images/tvs jupiter.jpeg',
+            type: 'Scooter'
+        },
+        {
+            id: 'b7',
+            name: 'RE Himalayan',
+            rate: 120,
+            image: '/images/re himalayan.jpeg',
+            type: 'Adventure'
+        },
+        {
+            id: 'b8',
+            name: 'KTM Duke 200',
+            rate: 110,
+            image: 'https://commons.wikimedia.org/wiki/Special:FilePath/KTM_DUKE_200.jpg',
+            type: 'Sports'
+        }
     ];
 
     const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -69,23 +109,91 @@ export const BikeRental = () => {
 
     const handleBooking = async () => {
         setLoading(true);
+        setBookingStatus('booking');
+
+        // Simulated 2-second completion delay
+        await new Promise(resolve => setTimeout(resolve, 2000));
+
         try {
             await mockApi.bookRide({
                 ...formData,
-                userId: user.id,
+                userId: user.uid,
                 userName: user.name,
                 fare: fare.amount,
                 distance: fare.distance,
                 vehicleType: selectedBike.name,
-                vehicleRate: selectedBike.rate
+                vehicleRate: selectedBike.rate,
+                driver: mockDriver
             });
-            navigate('/rider');
-        } catch (error) { alert('Booking failed'); }
-        finally { setLoading(false); }
+            setBookingStatus('success');
+        } catch (error) {
+            alert('Booking failed');
+            setBookingStatus('idle');
+        } finally {
+            setLoading(false);
+        }
     };
+
+    if (bookingStatus === 'success') {
+        return (
+            <div className="container" style={{ padding: '4rem 1.5rem', textAlign: 'center' }}>
+                <div className="card" style={{ maxWidth: '600px', margin: '0 auto', padding: '3rem' }}>
+                    <div style={{ color: '#16a34a', marginBottom: '1.5rem' }}>
+                        <div style={{ background: '#f0fdf4', width: '80px', height: '80px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto' }}>
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                    </div>
+
+                    <h1 style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--primary-color)', marginBottom: '1rem' }}>Booking Confirmed!</h1>
+                    <p className="text-muted" style={{ fontSize: '1.1rem', marginBottom: '2.5rem' }}>Thanks for booking with <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>RideEasyECbe</span>. Your ride is on its way!</p>
+
+                    <div style={{ textAlign: 'left', background: '#f9fafb', padding: '2rem', borderRadius: '1rem', marginBottom: '2rem' }}>
+                        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '1.5rem', borderBottom: '1px solid #e5e7eb', paddingBottom: '0.5rem' }}>Driver Details</h3>
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+                            <div>
+                                <p className="text-muted" style={{ fontSize: '0.85rem', marginBottom: '0.25rem' }}>Driver Name</p>
+                                <p style={{ fontWeight: 600 }}>{mockDriver.name}</p>
+                            </div>
+                            <div>
+                                <p className="text-muted" style={{ fontSize: '0.85rem', marginBottom: '0.25rem' }}>Rating</p>
+                                <p style={{ fontWeight: 600 }}>{mockDriver.rating}</p>
+                            </div>
+                            <div>
+                                <p className="text-muted" style={{ fontSize: '0.85rem', marginBottom: '0.25rem' }}>Vehicle Number</p>
+                                <p style={{ fontWeight: 600 }}>{mockDriver.vehicleNo}</p>
+                            </div>
+                            <div>
+                                <p className="text-muted" style={{ fontSize: '0.85rem', marginBottom: '0.25rem' }}>Phone</p>
+                                <p style={{ fontWeight: 600 }}>{mockDriver.phone}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style={{ textAlign: 'left', background: '#fff7ed', padding: '1.5rem', borderRadius: '1rem', border: '1px solid #ffedd5', marginBottom: '2.5rem' }}>
+                        <div className="flex-between">
+                            <span style={{ fontWeight: 600, color: '#9a3412' }}>Payment Method</span>
+                            <span style={{ fontWeight: 700, color: 'var(--accent-color)' }}>Pay on Trip (Cash/UPI)</span>
+                        </div>
+                    </div>
+
+                    <Button onClick={() => navigate('/rider')} className="btn-primary w-full" style={{ padding: '1.25rem' }}>
+                        Go to Dashboard
+                    </Button>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="container" style={{ padding: '2rem 1.5rem' }}>
+            {bookingStatus === 'booking' && (
+                <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(255,255,255,0.9)', zIndex: 1000, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ width: '50px', height: '50px', border: '4px solid #f3f3f3', borderTop: '4px solid var(--accent-color)', borderRadius: '50%', marginBottom: '1.5rem', animation: 'spin 1s linear infinite' }}></div>
+                    <style>{`@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`}</style>
+                    <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--primary-color)' }}>Processing Your Booking...</h2>
+                    <p className="text-muted">Just a moment while we assign your ride.</p>
+                </div>
+            )}
             <button onClick={() => navigate('/rider')} className="btn btn-ghost" style={{ marginBottom: '1.5rem', paddingLeft: 0 }}>
                 <ArrowLeft size={20} style={{ marginRight: '0.5rem' }} /> Back to Dashboard
             </button>
@@ -130,6 +238,7 @@ export const BikeRental = () => {
                                     ))}
                                 </select>
                             </div>
+
 
                         </div>
                     </div>

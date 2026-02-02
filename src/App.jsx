@@ -29,21 +29,21 @@ function App() {
         <Route path="/" element={<RedirectHome />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/support" element={<Support />} /> {/* New Route */}
+        <Route path="/support" element={<Support />} />
 
         {/* Protected Routes */}
-        <Route element={<ProtectedRoute allowedRoles={['rider']} />}>
-          <Route path="/rider" element={<RiderDashboard />} />
-          <Route path="/rider/bikes" element={<BikeRental />} />
-          <Route path="/rider/cars" element={<CarRental />} />
+        <Route path="/rider" element={<ProtectedRoute allowedRoles={['rider']} />}>
+          <Route index element={<RiderDashboard />} />
+          <Route path="bikes" element={<BikeRental />} />
+          <Route path="cars" element={<CarRental />} />
         </Route>
 
-        <Route element={<ProtectedRoute allowedRoles={['driver']} />}>
-          <Route path="/driver" element={<DriverDashboard />} />
+        <Route path="/driver" element={<ProtectedRoute allowedRoles={['driver']} />}>
+          <Route index element={<DriverDashboard />} />
         </Route>
 
-        <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
-          <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin" element={<ProtectedRoute allowedRoles={['admin']} />}>
+          <Route index element={<AdminDashboard />} />
         </Route>
       </Route>
     </Routes>

@@ -14,7 +14,7 @@ export const RiderDashboard = () => {
         let interval;
         const fetchRides = async () => {
             try {
-                const rides = await mockApi.getMyRides(user.id, 'rider');
+                const rides = await mockApi.getMyRides(user.uid, 'rider');
                 const active = rides.find(r => r.status !== 'Completed' && r.status !== 'Cancelled');
                 setActiveRide(active);
             } catch (error) {

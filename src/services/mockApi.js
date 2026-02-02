@@ -90,5 +90,18 @@ export const mockApi = {
         rides[rideIndex] = updatedRide;
         localStorage.setItem(RIDES_KEY, JSON.stringify(rides));
         return updatedRide;
+    },
+
+    submitSupportForm: async (data) => {
+        await delay(1000);
+        const messages = JSON.parse(localStorage.getItem('rideeasy_support_messages') || '[]');
+        const newMessage = {
+            ...data,
+            id: Date.now().toString(),
+            createdAt: new Date().toISOString()
+        };
+        messages.push(newMessage);
+        localStorage.setItem('rideeasy_support_messages', JSON.stringify(messages));
+        return newMessage;
     }
 };

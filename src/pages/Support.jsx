@@ -1,8 +1,29 @@
-import { Mail, Phone, MapPin, MessageSquare } from 'lucide-react';
+import { useState } from 'react';
+import { Mail, Phone, MapPin, MessageSquare, CheckCircle } from 'lucide-react';
 import { Input } from '../components/ui/Input';
 import { Button } from '../components/ui/Button';
+import { mockApi } from '../services/mockApi';
 
 export const Support = () => {
+    const [formData, setFormData] = useState({ subject: '', message: '' });
+    const [status, setStatus] = useState('idle'); // idle, sending, sent
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        if (!formData.subject || !formData.message) return;
+
+        setStatus('sending');
+        try {
+            await mockApi.submitSupportForm(formData);
+            setStatus('sent');
+            setFormData({ subject: '', message: '' });
+            setTimeout(() => setStatus('idle'), 5000);
+        } catch (error) {
+            alert('Failed to send message. Please try again.');
+            setStatus('idle');
+        }
+    };
+
     return (
         <div className="container" style={{ padding: '4rem 1.5rem' }}>
             <div style={{ maxWidth: '800px', margin: '0 auto' }}>
@@ -52,23 +73,51 @@ export const Support = () => {
 
                     {/* Quick Message Form */}
                     <div className="card" style={{ padding: '2rem' }}>
-                        <h2 className="heading-lg" style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                            <MessageSquare size={20} /> Send a Message
-                        </h2>
-                        <form onSubmit={(e) => e.preventDefault()}>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                                <Input label="Subject" placeholder="How can we help?" />
-                                <div className="form-group">
-                                    <label className="form-label">Message</label>
-                                    <textarea
-                                        className="form-input"
-                                        style={{ height: '120px', paddingTop: '1rem', resize: 'none' }}
-                                        placeholder="Describe your issue..."
-                                    ></textarea>
+                        {status === 'sent' ? (
+                            <div style={{ textAlign: 'center', padding: '2rem 0' }}>
+                                <div style={{ color: '#16a34a', marginBottom: '1rem' }}>
+                                    <CheckCircle size={48} style={{ margin: '0 auto' }} />
                                 </div>
-                                <Button className="w-full btn-primary">Send Message</Button>
+                                <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.5rem' }}>Message Sent!</h2>
+                                <p className="text-muted">We'll get back to you shortly.</p>
+                                <Button onClick={() => setStatus('idle')} className="btn-outline" style={{ marginTop: '1.5rem' }}>Send Another</Button>
                             </div>
-                        </form>
+                        ) : (
+                            <>
+                                <h2 className="heading-lg" style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                    <MessageSquare size={20} /> Send a Message
+                                </h2>
+                                <form onSubmit={handleSubmit}>
+                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                                        <Input
+                                            label="Subject"
+                                            placeholder="How can we help?"
+                                            value={formData.subject}
+                                            onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                                            required
+                                        />
+                                        <div className="form-group">
+                                            <label className="form-label">Message</label>
+                                            <textarea
+                                                className="form-input"
+                                                style={{ height: '120px', paddingTop: '1rem', resize: 'none' }}
+                                                placeholder="Describe your issue..."
+                                                value={formData.message}
+                                                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                                                required
+                                            ></textarea>
+                                        </div>
+                                        <Button
+                                            type="submit"
+                                            className="w-full btn-primary"
+                                            disabled={status === 'sending'}
+                                        >
+                                            {status === 'sending' ? 'Sending...' : 'Send Message'}
+                                        </Button>
+                                    </div>
+                                </form>
+                            </>
+                        )}
                     </div>
 
                 </div>

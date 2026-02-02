@@ -6,9 +6,19 @@ export const ProtectedRoute = ({ allowedRoles }) => {
 
     if (loading) return <div className="flex items-center justify-center p-8">Loading...</div>;
 
-    if (!user) return <Navigate to="/login" replace />;
+    console.log('ProtectedRoute: User:', user);
+    console.log('ProtectedRoute: AllowedRoles:', allowedRoles);
 
-    if (allowedRoles && !allowedRoles.includes(user.role)) {
+    if (!user) {
+        console.log('ProtectedRoute: No user, redirecting to login');
+        return <Navigate to="/login" replace />;
+    }
+
+    // Default to 'rider' if no role is present, consistent with Navbar and AuthContext fallback
+    const userRole = user.role || 'rider';
+
+    if (allowedRoles && !allowedRoles.includes(userRole)) {
+        console.log(`ProtectedRoute: User role ${userRole} not authorized. Allowed: ${allowedRoles}`);
         return <Navigate to="/" replace />; // Or unauthorized page
     }
 

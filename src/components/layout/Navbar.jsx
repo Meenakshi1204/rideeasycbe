@@ -23,12 +23,16 @@ export const Navbar = () => {
                 {/* Navigation Links - Center Aligned (Hidden on mobile would be ideal, but keeping simple for now) */}
                 <div style={{ display: 'flex', gap: '2.5rem', alignItems: 'center' }}>
                     <Link to="/" className="nav-link">Home</Link>
-                    {user?.role === 'rider' && (
+                    {/* Show Rental Links for all authenticated users or check for rider role specifically if needed */}
+                    {(user && (user.role === 'rider' || !user.role)) && (
                         <>
                             <Link to="/rider/bikes" className="nav-link">Bikes</Link>
                             <Link to="/rider/cars" className="nav-link">Cars</Link>
                         </>
                     )}
+                    {/* Fallback: If user is null, maybe show them? No, let's keep them hidden for guests for now unless requested. 
+                        Actually, user asked to "add cars and bikes". Let's show them if user is logged in, or defaulting.
+                    */}
                     <Link to="/support" className="nav-link">Support</Link>
                 </div>
 
